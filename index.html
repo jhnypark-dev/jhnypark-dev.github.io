@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="game.js" defer></script>
+  <script src="tetris.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -78,6 +79,34 @@
             <button type="button" data-direction="left" aria-label="왼쪽으로 이동">◀</button>
             <button type="button" data-direction="down" aria-label="아래로 이동">▼</button>
             <button type="button" data-direction="right" aria-label="오른쪽으로 이동">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tetris" class="content-section tetris-section" aria-labelledby="tetris-title">
+      <p class="eyebrow">Arcade</p>
+      <h2 id="tetris-title">테트리스</h2>
+      <p>블록을 쌓아 가로줄을 완성하고 삭제해보세요.</p>
+      <div class="tetris-shell">
+        <div class="game-toolbar" aria-label="테트리스 정보">
+          <span>점수 <strong id="tetris-score">0</strong></span>
+          <span>최고 점수 <strong id="tetris-high-score">0</strong></span>
+          <span id="tetris-status" role="status">준비</span>
+        </div>
+        <canvas id="tetris-board" width="200" height="400" aria-label="테트리스 게임 보드"></canvas>
+        <div class="game-actions">
+          <button id="tetris-start" type="button">시작</button>
+          <button id="tetris-pause" type="button" disabled>일시정지</button>
+          <button id="tetris-restart" type="button">재시작</button>
+        </div>
+        <div class="game-controls" aria-label="모바일 테트리스 조작">
+          <button type="button" data-tetris-action="rotate" aria-label="블록 회전">↻</button>
+          <div>
+            <button type="button" data-tetris-action="left" aria-label="왼쪽 이동">◀</button>
+            <button type="button" data-tetris-action="down" aria-label="아래 이동">▼</button>
+            <button type="button" data-tetris-action="right" aria-label="오른쪽 이동">▶</button>
+            <button type="button" data-tetris-action="drop" aria-label="즉시 내리기">⤓</button>
           </div>
         </div>
       </div>

@@ -208,6 +208,24 @@ p {
   gap: 0.35rem;
 }
 
+.tetris-shell {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  margin-top: 1.5rem;
+  max-width: 320px;
+  padding: 1rem;
+}
+
+#tetris-board {
+  background: #0c1012;
+  border: 1px solid var(--line);
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+  max-width: 100%;
+  width: 200px;
+}
+
 .contact-link {
   color: var(--accent);
 }
