@@ -116,17 +116,95 @@ p {
   max-width: 60ch;
 }
 
-.game-placeholder {
+.game-shell {
   background: var(--surface);
-  border: 1px dashed var(--line);
-  color: var(--muted);
+  border: 1px solid var(--line);
   margin-top: 1.5rem;
-  padding: 2rem;
-  text-align: center;
+  max-width: 520px;
+  padding: 1rem;
+}
+
+.game-toolbar,
+.game-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: space-between;
+}
+
+.game-toolbar {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding-bottom: 1rem;
+}
+
+.game-toolbar strong {
+  color: var(--text);
+}
+
+#enemy-status {
+  color: #f2b880;
+}
+
+#game-board {
+  background: #0c1012;
+  border: 1px solid var(--line);
+  display: block;
+  height: auto;
+  image-rendering: pixelated;
+  max-width: 100%;
+  width: 400px;
+}
+
+.game-actions {
+  justify-content: flex-start;
+  padding-top: 1rem;
+}
+
+.game-actions button,
+.game-controls button {
+  background: var(--background);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.game-actions button:hover,
+.game-actions button:focus-visible,
+.game-controls button:hover,
+.game-controls button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.game-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.game-controls {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  padding-top: 1rem;
+}
+
+.game-controls > div {
+  display: flex;
+  gap: 0.35rem;
 }
 
 .contact-link {
   color: var(--accent);
+}
+
+.tag-list {
+  color: var(--accent);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 640px) {
