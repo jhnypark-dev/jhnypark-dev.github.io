@@ -1,11 +1,14 @@
 :root {
   color-scheme: dark;
-  --background: #101417;
-  --surface: #182126;
-  --text: #eef3f4;
-  --muted: #aab8bd;
-  --accent: #69d2c7;
-  --line: #2c3a40;
+  --background: #11161a;
+  --surface: #202a30;
+  --surface-strong: #29363d;
+  --text: #eaf1f3;
+  --muted: #a7b8bf;
+  --accent: #55b8e8;
+  --signal: #f2b866;
+  --success: #7ad6b0;
+  --line: #3a4a52;
 }
 
 * {
@@ -80,6 +83,7 @@ main {
 }
 
 .hero {
+  border-left: 3px solid var(--accent);
   min-height: 62vh;
 }
 
@@ -117,7 +121,7 @@ p {
 }
 
 .game-shell {
-  background: var(--surface);
+  background: var(--surface-strong);
   border: 1px solid var(--line);
   margin-top: 1.5rem;
   max-width: 520px;
@@ -144,7 +148,7 @@ p {
 }
 
 #enemy-status {
-  color: #f2b880;
+  color: var(--signal);
 }
 
 #game-board {

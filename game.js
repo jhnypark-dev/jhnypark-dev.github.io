@@ -17,6 +17,8 @@
   const enemyActiveDuration = 4000;
   const enemyExplosionDuration = 2000;
   const enemyRespawnDelay = 3000;
+  const maxEnemies = 10;
+  const enemyIncreaseInterval = 30000;
   const colors = { background: '#0c1012', snake: '#69d2c7', head: '#eef3f4', food: '#f2b880' };
   const directions = {
     up: { x: 0, y: -1 },
@@ -33,7 +35,8 @@
   let highScore = Number.parseInt(localStorage.getItem('snake-high-score') || '0', 10) || 0;
   let gameTimer = null;
   let gameState = 'ready';
-  let enemy;
+  let enemies = [];
+  let enemyGrowthElapsed = 0;
 
   function setStatus(text) {
     statusElement.textContent = text;
@@ -46,7 +49,10 @@
 
   function updateEnemyStatus() {
     const labels = { active: '적 이동 중', exploding: '적 폭발 중', respawning: '적 재생성 대기' };
-    enemyStatusElement.textContent = labels[enemy.phase] || '적 대기';
+    const phase = enemies.find((item) => item.phase === 'exploding')?.phase
+      || enemies.find((item) => item.phase === 'active')?.phase
+      || enemies[0]?.phase;
+    enemyStatusElement.textContent = `적 ${enemies.length}/${maxEnemies} · ${labels[phase] || '적 대기'}`;
   }
 
   function samePosition(first, second) {
@@ -59,16 +65,15 @@
 
   function placeFood() {
     let candidate = randomCell();
-    while (snake.some((segment) => samePosition(segment, candidate))) candidate = randomCell();
+    while (snake.some((segment) => samePosition(segment, candidate)) || enemies.some((enemy) => enemy.phase !== 'respawning' && samePosition(enemy, candidate))) candidate = randomCell();
     food = candidate;
   }
 
-  function placeEnemy() {
+  function placeEnemy(excludedEnemy = null) {
     let candidate = randomCell();
-    while (snake.some((segment) => samePosition(segment, candidate)) || samePosition(food, candidate)) candidate = randomCell();
-    enemy = { x: candidate.x, y: candidate.y, phase: 'active', elapsed: 0, direction: randomCell() };
-    enemy.direction = directions[Object.keys(directions)[Math.floor(Math.random() * Object.keys(directions).length)]];
-    updateEnemyStatus();
+    while (snake.some((segment) => samePosition(segment, candidate)) || samePosition(food, candidate) || enemies.some((enemy) => enemy !== excludedEnemy && enemy.phase !== 'respawning' && samePosition(enemy, candidate))) candidate = randomCell();
+    const keys = Object.keys(directions);
+    return { x: candidate.x, y: candidate.y, phase: 'active', elapsed: 0, direction: directions[keys[Math.floor(Math.random() * keys.length)]] };
   }
 
   function resetGame() {
@@ -76,8 +81,10 @@
     direction = directions.right;
     queuedDirection = direction;
     score = 0;
+    enemies = [];
+    enemyGrowthElapsed = 0;
     placeFood();
-    placeEnemy();
+    enemies.push(placeEnemy());
     gameState = 'ready';
     setStatus('준비');
     pauseButton.disabled = true;
@@ -96,9 +103,9 @@
     context.fillRect(0, 0, canvas.width, canvas.height);
     if (food) drawCell(food, colors.food, 3);
     snake.forEach((segment, index) => drawCell(segment, index === 0 ? colors.head : colors.snake, 1));
-    if (enemy && enemy.phase !== 'respawning') {
-      drawCell(enemy, enemy.phase === 'exploding' ? '#ff7b54' : '#e66b5b', enemy.phase === 'exploding' ? 3 : 2);
-    }
+    enemies.forEach((enemy) => {
+      if (enemy.phase !== 'respawning') drawCell(enemy, enemy.phase === 'exploding' ? '#ff7b54' : '#e66b5b', enemy.phase === 'exploding' ? 3 : 2);
+    });
   }
 
   function isOpposite(first, second) {
@@ -118,7 +125,7 @@
     pauseButton.disabled = true;
   }
 
-  function moveEnemy() {
+  function moveEnemy(enemy) {
     if (Math.random() > 0.35) return;
     const next = { x: enemy.x + enemy.direction.x, y: enemy.y + enemy.direction.y };
     if (next.x < 0 || next.x >= gridSize || next.y < 0 || next.y >= gridSize || snake.some((segment) => samePosition(segment, next))) {
@@ -130,7 +137,7 @@
     enemy.y = next.y;
   }
 
-  function advanceEnemy() {
+  function advanceEnemy(enemy) {
     enemy.elapsed += tickRate;
     if (enemy.phase === 'active') {
       moveEnemy();
@@ -144,18 +151,24 @@
       enemy.elapsed = 0;
       updateEnemyStatus();
     } else if (enemy.phase === 'respawning' && enemy.elapsed >= enemyRespawnDelay) {
-      placeEnemy();
+      Object.assign(enemy, placeEnemy(enemy));
     }
   }
 
   function tick() {
-    advanceEnemy();
+    enemyGrowthElapsed += tickRate;
+    if (enemyGrowthElapsed >= enemyIncreaseInterval && enemies.length < maxEnemies) {
+      enemyGrowthElapsed -= enemyIncreaseInterval;
+      enemies.push(placeEnemy());
+    }
+    enemies.forEach(advanceEnemy);
+    updateEnemyStatus();
     direction = queuedDirection;
     const head = snake[0];
     const nextHead = { x: head.x + direction.x, y: head.y + direction.y };
     const hitWall = nextHead.x < 0 || nextHead.x >= gridSize || nextHead.y < 0 || nextHead.y >= gridSize;
     const hitSelf = snake.some((segment) => samePosition(segment, nextHead));
-    const hitEnemy = enemy.phase !== 'respawning' && samePosition(nextHead, enemy);
+    const hitEnemy = enemies.some((enemy) => enemy.phase !== 'respawning' && samePosition(nextHead, enemy));
     if (hitWall || hitSelf || hitEnemy) {
       endGame();
       return;
