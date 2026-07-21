@@ -83,6 +83,12 @@ main {
 }
 
 .hero {
+  background-color: rgba(17, 22, 26, 0.5);
+  background-image: url('assets/camera-module-hero.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-blend-mode: multiply;
   border-left: 3px solid var(--accent);
   min-height: 62vh;
 }
@@ -212,6 +218,10 @@ p {
 }
 
 @media (max-width: 640px) {
+  .hero {
+    background-position: 65% center;
+  }
+
   .menu-toggle {
     display: block;
   }

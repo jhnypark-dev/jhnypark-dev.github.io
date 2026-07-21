@@ -17,6 +17,7 @@
   const enemyActiveDuration = 4000;
   const enemyExplosionDuration = 2000;
   const enemyRespawnDelay = 3000;
+  const enemyMoveChance = 0.35;
   const maxEnemies = 10;
   const enemyIncreaseInterval = 30000;
   const colors = { background: '#0c1012', snake: '#69d2c7', head: '#eef3f4', food: '#f2b880' };
@@ -126,7 +127,7 @@
   }
 
   function moveEnemy(enemy) {
-    if (Math.random() > 0.35) return;
+    if (Math.random() > enemyMoveChance) return;
     const next = { x: enemy.x + enemy.direction.x, y: enemy.y + enemy.direction.y };
     if (next.x < 0 || next.x >= gridSize || next.y < 0 || next.y >= gridSize || snake.some((segment) => samePosition(segment, next))) {
       const keys = Object.keys(directions);
