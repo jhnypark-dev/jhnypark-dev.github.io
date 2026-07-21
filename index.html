@@ -67,6 +67,11 @@
           <span id="game-status" role="status">준비</span>
           <span id="enemy-status">적 대기</span>
         </div>
+        <div class="game-guide" aria-labelledby="snake-guide-title">
+          <h3 id="snake-guide-title">플레이 방법</h3>
+          <p>방향키 또는 WASD로 이동하세요. 음식을 먹으면 10점과 길이가 늘어나며, 벽·자신·적과 부딪히면 게임 오버입니다.</p>
+          <p>적은 움직이다가 폭발하고 잠시 후 다시 나타납니다. 적 상태와 현재 개수는 점수판에서 확인할 수 있습니다.</p>
+        </div>
         <canvas id="game-board" width="400" height="400" aria-label="지렁이게임 보드"></canvas>
         <div class="game-actions">
           <button id="start-game" type="button">시작</button>
@@ -93,6 +98,11 @@
           <span>점수 <strong id="tetris-score">0</strong></span>
           <span>최고 점수 <strong id="tetris-high-score">0</strong></span>
           <span id="tetris-status" role="status">준비</span>
+        </div>
+        <div class="game-guide" aria-labelledby="tetris-guide-title">
+          <h3 id="tetris-guide-title">플레이 방법</h3>
+          <p>왼쪽·오른쪽 방향키 또는 A·D로 이동하고, 위쪽 방향키 또는 W로 회전하세요. 아래쪽 방향키 또는 S는 빠르게 내립니다.</p>
+          <p>스페이스바 또는 드롭 버튼으로 즉시 내리고, 가로줄을 완성하면 줄이 삭제됩니다. P 키나 일시정지 버튼으로 게임을 멈출 수 있습니다.</p>
         </div>
         <div class="tetris-preview">
           <span class="eyebrow">Next</span>

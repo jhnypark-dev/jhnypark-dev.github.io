@@ -153,6 +153,23 @@ p {
   color: var(--text);
 }
 
+.game-guide {
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
+  margin: 1rem 0;
+  padding-left: 0.85rem;
+}
+
+.game-guide h3 {
+  color: var(--text);
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+
+.game-guide p {
+  margin: 0.25rem 0;
+}
+
 #enemy-status {
   color: var(--signal);
 }
