@@ -1,5 +1,6 @@
 (() => {
   const canvas = document.querySelector('#tetris-board');
+  const nextCanvas = document.querySelector('#tetris-next');
   const startButton = document.querySelector('#tetris-start');
   const pauseButton = document.querySelector('#tetris-pause');
   const restartButton = document.querySelector('#tetris-restart');
@@ -7,9 +8,10 @@
   const highScoreElement = document.querySelector('#tetris-high-score');
   const statusElement = document.querySelector('#tetris-status');
 
-  if (!canvas || !startButton || !pauseButton || !restartButton) return;
+  if (!canvas || !nextCanvas || !startButton || !pauseButton || !restartButton) return;
 
   const context = canvas.getContext('2d');
+  const nextContext = nextCanvas.getContext('2d');
   const columns = 10;
   const rows = 20;
   const cellSize = 20;
@@ -26,6 +28,7 @@
 
   let board;
   let activePiece;
+  let nextPiece;
   let score;
   let highScore = Number.parseInt(localStorage.getItem('tetris-high-score') || '0', 10) || 0;
   let gameTimer = null;
@@ -64,6 +67,14 @@
     context.fillRect(0, 0, canvas.width, canvas.height);
     board.forEach((line, y) => line.forEach((color, x) => color && drawCell(x, y, color)));
     if (activePiece) rotatedCells(activePiece).forEach(([x, y]) => drawCell(activePiece.x + x, activePiece.y + y, activePiece.color));
+    nextContext.fillStyle = '#0c1012';
+    nextContext.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
+    if (nextPiece) {
+      rotatedCells(nextPiece).forEach(([x, y]) => {
+        nextContext.fillStyle = nextPiece.color;
+        nextContext.fillRect((x + 1) * 20 + 1, (y + 1) * 20 + 1, 18, 18);
+      });
+    }
   }
   function mergePiece() {
     rotatedCells(activePiece).forEach(([x, y]) => {
@@ -87,7 +98,8 @@
     }
   }
   function spawnPiece() {
-    activePiece = createPiece();
+    activePiece = nextPiece || createPiece();
+    nextPiece = createPiece();
     if (collides(activePiece)) endGame();
   }
   function lockPiece() { mergePiece(); clearLines(); spawnPiece(); }
@@ -120,6 +132,7 @@
     stopTimer();
     board = Array.from({ length: rows }, () => Array(columns).fill(null));
     score = 0;
+    nextPiece = createPiece();
     gameState = 'ready';
     setStatus('Ready');
     pauseButton.disabled = true;
